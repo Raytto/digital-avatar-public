@@ -1,0 +1,2 @@
+"""Digital Avatar application package."""
+

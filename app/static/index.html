@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digital Avatar</title>
+    <link rel="stylesheet" href="./static/styles.css?v=20260608-flow2" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <div>
+            <h1>数字人</h1>
+            <p>五层人格实验台</p>
+          </div>
+          <span id="healthDot" class="health-dot" title="服务状态"></span>
+        </div>
+      </header>
+
+      <section id="homeView" class="view home-view">
+        <div class="home-panel">
+          <h2>先选择你要做什么</h2>
+          <p>创建一个新的数字人，或者进入已有数字人的对话。</p>
+          <div class="choice-grid">
+            <button id="startCreateButton" class="choice-button" type="button">
+              <strong>创建新的数字人</strong>
+              <span>用一段描述生成新的五层人格状态。</span>
+            </button>
+            <button id="startSelectButton" class="choice-button" type="button">
+              <strong>选择已有数字人</strong>
+              <span>从已经创建过的数字人里选一个继续聊天。</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="createView" class="view flow-view" hidden>
+        <div class="flow-panel">
+          <div class="flow-header">
+            <button id="createBackButton" class="ghost-button" type="button">返回</button>
+            <div>
+              <h2>创建新的数字人</h2>
+              <p>描述它的气质、欲望、边界和矛盾。创建完成后会直接进入聊天。</p>
+            </div>
+          </div>
+
+          <label for="avatarDescription">数字人描述</label>
+          <textarea
+            id="avatarDescription"
+            rows="8"
+            maxlength="4000"
+            placeholder="例如：她是一个充满好奇心、喜欢思考哲学问题、但目前什么都不懂的小女孩数字人。"
+          ></textarea>
+          <div class="flow-actions">
+            <span id="descriptionCount" class="meta-text">0 / 4000</span>
+            <button id="createButton" type="button">创建并进入聊天</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="selectView" class="view flow-view" hidden>
+        <div class="flow-panel">
+          <div class="flow-header">
+            <button id="selectBackButton" class="ghost-button" type="button">返回</button>
+            <div>
+              <h2>选择已有数字人</h2>
+              <p>点击一个数字人后，会进入它的独立聊天工作区。</p>
+            </div>
+          </div>
+          <div id="avatarList" class="avatar-list"></div>
+        </div>
+      </section>
+
+      <section id="workspaceView" class="view workspace-view" hidden>
+        <section class="chat-column">
+          <header class="chat-header">
+            <div>
+              <h2 id="avatarName">未选择数字人</h2>
+              <p id="avatarSummary">选择或创建后开始对话。</p>
+            </div>
+            <button id="switchAvatarButton" class="ghost-button" type="button">重新选择</button>
+          </header>
+
+          <div id="messageList" class="message-list"></div>
+
+          <form id="chatForm" class="composer">
+            <textarea
+              id="chatInput"
+              rows="2"
+              maxlength="8000"
+              placeholder="输入你想对数字人说的话"
+              disabled
+            ></textarea>
+            <button id="sendButton" type="submit" disabled>发送</button>
+          </form>
+        </section>
+
+        <aside class="state-column">
+          <div class="state-header">
+            <h2>人格状态</h2>
+            <span id="stateStatus">未选择</span>
+          </div>
+          <div id="statePanels" class="state-panels"></div>
+          <section class="memory-section">
+            <h2>心智账本</h2>
+            <div id="memoryList" class="memory-list"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./static/app.js?v=20260608-flow2"></script>
+  </body>
+</html>

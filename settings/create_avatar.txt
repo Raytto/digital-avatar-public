@@ -1,0 +1,25 @@
+你要根据用户描述创建一个数字人的初始人格状态。
+
+用户描述：
+$description
+
+维度定义：
+$dimensions_json
+
+要求：
+1. 只输出一个 JSON object，不要 Markdown。
+2. JSON 顶层字段为 `name`、`summary`、`states`。
+3. `states` 的 key 必须尽量使用维度定义里的 key。
+4. 文本维度用 1 到 2 句话，写出稳定人格倾向，不要写空泛标签。
+5. 数值维度按定义范围输出数字。`emotional_valence` 范围是 -1 到 1，其他数值范围是 0 到 1。
+
+输出示例：
+{
+  "name": "某个名字",
+  "summary": "一句话概括这个数字人的稳定气质和核心矛盾。",
+  "states": {
+    "speech_tone": "温和但保留一点锋利。",
+    "emotional_valence": 0.15
+  }
+}
+

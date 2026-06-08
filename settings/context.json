@@ -1,0 +1,52 @@
+{
+  "source": "Qwen Cloud docs list qwen3.7-plus context as 1M tokens. This project caps each request context at half of that window.",
+  "source_url": "https://docs.qwencloud.com/developer-guides/getting-started/text-generation-models",
+  "model_context_window_tokens": 1000000,
+  "request_context_budget_tokens": 500000,
+  "response_token_reserve": 65536,
+  "token_estimation": {
+    "cjk_chars_per_token": 0.7,
+    "latin_chars_per_token": 4.0,
+    "minimum_text_tokens": 1
+  },
+  "chat": {
+    "message_history": {
+      "max_items": 120,
+      "max_tokens": 180000,
+      "per_message_tokens": 12000
+    },
+    "memory_entries": {
+      "max_items": 80,
+      "max_tokens": 120000,
+      "per_entry_tokens": 5000
+    },
+    "layers": {
+      "per_field_tokens": 2500,
+      "max_tokens_by_layer": {
+        "external_speech": 8000,
+        "thought_stream": 10000,
+        "emotion_appraisal": 8000,
+        "values_goals": 10000,
+        "update_rules": 10000
+      }
+    }
+  },
+  "state_update": {
+    "layers": {
+      "per_field_tokens": 2500,
+      "max_tokens_by_layer": {
+        "external_speech": 8000,
+        "thought_stream": 10000,
+        "emotion_appraisal": 8000,
+        "values_goals": 10000,
+        "update_rules": 10000
+      }
+    },
+    "user_message_max_tokens": 12000,
+    "assistant_reply_max_tokens": 30000
+  },
+  "create_avatar": {
+    "description_max_tokens": 12000,
+    "dimensions_max_tokens": 40000
+  }
+}
